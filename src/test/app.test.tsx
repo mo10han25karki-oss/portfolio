@@ -7,7 +7,8 @@ import { renderAt } from "./render"
 describe("home page", () => {
   it("renders every required section with a heading", () => {
     renderAt("/")
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Hi, I'm Mohan.")
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Mohan Karki")
+    expect(screen.getByText(/Objective:/)).toBeInTheDocument()
     for (const id of ["about", "skills", "projects", "education", "journey", "contact"]) {
       const section = document.getElementById(id)
       expect(section, id).not.toBeNull()
@@ -36,6 +37,22 @@ describe("home page", () => {
     }
   })
 
+  it("offers the CV as a PDF download", () => {
+    renderAt("/")
+    const links = screen.getAllByRole("link", { name: /download cv/i })
+    expect(links.length).toBeGreaterThanOrEqual(2)
+    for (const link of links) {
+      expect(link).toHaveAttribute("href", "/Mohan-Karki-CV.pdf")
+      expect(link).toHaveAttribute("download")
+    }
+  })
+
+  it("shows House For All as the flagship project", () => {
+    renderAt("/")
+    const card = screen.getByRole("article", { name: "House For All" })
+    expect(within(card).getByText("Flagship project")).toBeInTheDocument()
+  })
+
   it("opens external links in a new tab safely", () => {
     renderAt("/")
     for (const link of document.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]')) {
@@ -58,6 +75,12 @@ describe("project pages", () => {
     renderAt(`/projects/${project.slug}`)
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(project.title)
     expect(screen.getAllByRole("img").length).toBeGreaterThanOrEqual(project.screenshots.length)
+    if (project.deepDive) {
+      expect(
+        screen.getByRole("table", { name: /what each role is allowed to do/i })
+      ).toBeInTheDocument()
+      expect(screen.getByRole("heading", { name: "Problems I solved" })).toBeInTheDocument()
+    }
     for (const group of project.features) {
       expect(screen.getByRole("heading", { name: group.title })).toBeInTheDocument()
     }

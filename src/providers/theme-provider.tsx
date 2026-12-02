@@ -20,7 +20,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.classList.toggle("dark", theme === "dark")
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#16161c" : "#fcfcfd")
+      ?.setAttribute("content", theme === "dark" ? "#0b1120" : "#f8fafc")
   }, [theme])
 
   const toggleTheme = useCallback(() => {

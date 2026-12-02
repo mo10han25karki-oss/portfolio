@@ -1,10 +1,33 @@
-import { ArrowUpRight, Mail, MapPin } from "lucide-react"
+import { ArrowUpRight, Download, FileText, Mail, MapPin } from "lucide-react"
+import type { ReactNode } from "react"
 
 import { ExternalButtonLink } from "@/components/common/button-link"
 import { CopyEmailButton } from "@/components/common/copy-email-button"
 import { GitHubIcon } from "@/components/common/github-icon"
 import { Reveal } from "@/components/common/reveal"
 import { profile } from "@/data/profile"
+
+type ContactCardProps = {
+  icon: ReactNode
+  label: string
+  value: ReactNode
+  action?: ReactNode
+}
+
+function ContactCard({ icon, label, value, action }: ContactCardProps) {
+  return (
+    <li className="flex flex-col rounded-2xl border bg-card p-5 transition-colors hover:border-brand/50">
+      <span className="grid size-10 place-items-center rounded-xl bg-brand-soft text-brand">
+        {icon}
+      </span>
+      <p className="mt-4 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+        {label}
+      </p>
+      <div className="mt-1 font-medium break-words">{value}</div>
+      {action && <div className="mt-auto flex flex-wrap gap-2 pt-4">{action}</div>}
+    </li>
+  )
+}
 
 export function Contact() {
   return (
@@ -15,7 +38,7 @@ export function Contact() {
       className="py-20 outline-none sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Reveal className="relative overflow-hidden rounded-3xl border bg-card px-6 py-14 text-center sm:px-12 sm:py-20">
+        <Reveal className="relative overflow-hidden rounded-3xl border bg-card px-6 py-14 text-center sm:px-12 sm:py-16">
           <div
             aria-hidden="true"
             className="bg-dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_70%)]"
@@ -31,41 +54,79 @@ export function Contact() {
               Looking for an intern? Let's talk.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-pretty text-muted-foreground sm:text-lg">
-              I'm open to internship opportunities in web development. Email is the best way to
-              reach me, and I'll reply as soon as I can.
+              I'm open to web development internships. Email is the best way to reach me, and my CV
+              has all my details.
             </p>
-
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               <ExternalButtonLink
                 newTab={false}
                 size="lg"
                 className="h-11 px-5"
                 href={`mailto:${profile.email}`}
               >
-                <Mail /> {profile.email}
+                <Mail /> Email me
               </ExternalButtonLink>
-              <CopyEmailButton email={profile.email} />
+              <ExternalButtonLink
+                newTab={false}
+                size="lg"
+                variant="outline"
+                className="h-11 px-5"
+                href={profile.cvUrl}
+                download={profile.cvFileName}
+              >
+                <Download /> Download CV
+                <span className="sr-only">(PDF)</span>
+              </ExternalButtonLink>
             </div>
-
-            <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
-              <li>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 underline-offset-4 transition-colors hover:text-foreground hover:underline"
-                >
-                  <GitHubIcon className="size-4" /> github.com/{profile.githubHandle}
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              </li>
-              <li className="inline-flex items-center gap-1.5">
-                <MapPin className="size-4" aria-hidden="true" /> {profile.location}
-              </li>
-            </ul>
           </div>
         </Reveal>
+
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Contact details">
+          <ContactCard
+            icon={<Mail className="size-5" aria-hidden="true" />}
+            label="Email"
+            value={
+              <a href={`mailto:${profile.email}`} className="underline-offset-4 hover:underline">
+                {profile.email}
+              </a>
+            }
+            action={<CopyEmailButton email={profile.email} className="h-9 px-3" size="default" />}
+          />
+          <ContactCard
+            icon={<GitHubIcon className="size-5" />}
+            label="GitHub"
+            value={
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 underline-offset-4 hover:underline"
+              >
+                {profile.githubHandle}
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            }
+          />
+          <ContactCard
+            icon={<FileText className="size-5" aria-hidden="true" />}
+            label="CV"
+            value={
+              <a
+                href={profile.cvUrl}
+                download={profile.cvFileName}
+                className="underline-offset-4 hover:underline"
+              >
+                Download PDF
+              </a>
+            }
+          />
+          <ContactCard
+            icon={<MapPin className="size-5" aria-hidden="true" />}
+            label="Location"
+            value={profile.location}
+          />
+        </ul>
       </div>
     </section>
   )

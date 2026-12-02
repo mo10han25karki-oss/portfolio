@@ -37,6 +37,37 @@ export type Project = {
   /** Optional note shown next to the demo link (e.g. demo accounts). */
   demoNote?: string
   runLocally: string[]
+  /** The flagship project gets a larger card and a technical deep dive. */
+  flagship?: boolean
+  deepDive?: DeepDive
+}
+
+export type ArchitectureLayer = {
+  name: string
+  detail: string
+}
+
+export type PermissionRow = {
+  action: string
+  user: boolean
+  agent: "own" | boolean
+  admin: boolean
+}
+
+export type Challenge = {
+  title: string
+  problem: string
+  solution: string
+}
+
+export type DeepDive = {
+  architecture: ArchitectureLayer[]
+  architectureNote: string
+  permissions: PermissionRow[]
+  statusFlow: { from: string; to: string[] }[]
+  statusNote: string
+  challenges: Challenge[]
+  testing: { area: string; covers: string }[]
 }
 
 export type SkillGroup = {

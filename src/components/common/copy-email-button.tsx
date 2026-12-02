@@ -4,14 +4,20 @@ import { Button } from "@/components/ui/button"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { cn } from "@/lib/utils"
 
-export function CopyEmailButton({ email, className }: { email: string; className?: string }) {
+type CopyEmailButtonProps = {
+  email: string
+  className?: string
+  size?: "default" | "lg"
+}
+
+export function CopyEmailButton({ email, className, size = "lg" }: CopyEmailButtonProps) {
   const { copied, copy } = useCopyToClipboard()
   return (
     <>
       <Button
         type="button"
         variant="outline"
-        size="lg"
+        size={size}
         className={cn("h-11 px-4", className)}
         onClick={() => void copy(email)}
       >

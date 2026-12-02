@@ -1,4 +1,4 @@
-import { Mail, Menu } from "lucide-react"
+import { Download, Mail, Menu } from "lucide-react"
 import { useState } from "react"
 import { Link } from "react-router"
 
@@ -55,7 +55,16 @@ export function MobileNav({ items, active }: { items: NavItem[]; active: string 
             />
           ))}
         </nav>
-        <div className="mt-auto flex gap-2 border-t p-5">
+        <div className="mt-auto flex flex-wrap gap-2 border-t p-5">
+          <ExternalButtonLink
+            newTab={false}
+            variant="secondary"
+            className="h-10 w-full"
+            href={profile.cvUrl}
+            download={profile.cvFileName}
+          >
+            <Download /> Download CV
+          </ExternalButtonLink>
           <ExternalButtonLink variant="outline" className="h-10 flex-1" href={profile.github}>
             <GitHubIcon className="size-4" /> GitHub
           </ExternalButtonLink>

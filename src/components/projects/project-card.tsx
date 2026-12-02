@@ -69,7 +69,7 @@ export function ProjectCard({ project, index, reversed = false }: ProjectCardPro
         />
 
         <div className="mt-auto flex flex-wrap gap-2 pt-8">
-          <ButtonLink variant="secondary" className="h-9 px-3.5" to={detailPath}>
+          <ButtonLink variant="secondary" className="h-10 px-4" to={detailPath}>
             Case study <ArrowRight data-icon="inline-end" />
             <span className="sr-only">: {project.title}</span>
           </ButtonLink>

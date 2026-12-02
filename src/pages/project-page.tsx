@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router"
 import { ButtonLink } from "@/components/common/button-link"
 import { Reveal } from "@/components/common/reveal"
 import { TechList } from "@/components/common/tech-list"
+import { DeepDive } from "@/components/projects/deep-dive"
 import { ProjectLinks } from "@/components/projects/project-links"
 import { ScreenshotGallery } from "@/components/projects/screenshot-gallery"
 import { profile } from "@/data/profile"
@@ -33,7 +34,10 @@ export default function ProjectPage() {
       </nav>
 
       <header className="mt-8 max-w-3xl animate-fade-up">
-        <p className="font-mono text-xs tracking-wider text-brand uppercase">{project.category}</p>
+        <p className="font-mono text-xs tracking-wider text-brand uppercase">
+          {project.flagship && "Flagship project · "}
+          {project.category}
+        </p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{project.title}</h1>
         <p className="mt-3 text-lg text-muted-foreground sm:text-xl">{project.tagline}</p>
         <div className="mt-7 flex flex-wrap gap-2">
@@ -102,6 +106,8 @@ export default function ProjectPage() {
               ))}
             </ol>
           </section>
+
+          {project.deepDive && <DeepDive data={project.deepDive} />}
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:h-fit">

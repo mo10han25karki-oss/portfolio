@@ -2,8 +2,14 @@ import type { Project } from "@/types"
 
 import hfaOverview from "@/assets/projects/house-for-all/hfa-admin-overview-1440.webp"
 import hfaOverviewSm from "@/assets/projects/house-for-all/hfa-admin-overview-720.webp"
-import hfaNew from "@/assets/projects/house-for-all/hfa-agent-new-1440.webp"
-import hfaNewSm from "@/assets/projects/house-for-all/hfa-agent-new-720.webp"
+import hfaForm from "@/assets/projects/house-for-all/hfa-form-errors-1440.webp"
+import hfaFormSm from "@/assets/projects/house-for-all/hfa-form-errors-720.webp"
+import hfaApprovals from "@/assets/projects/house-for-all/hfa-admin-approvals-1440.webp"
+import hfaApprovalsSm from "@/assets/projects/house-for-all/hfa-admin-approvals-720.webp"
+import hfaCategories from "@/assets/projects/house-for-all/hfa-admin-categories-1440.webp"
+import hfaCategoriesSm from "@/assets/projects/house-for-all/hfa-admin-categories-720.webp"
+import hfaMobile from "@/assets/projects/house-for-all/hfa-mobile-dashboard-780.webp"
+import hfaMobileSm from "@/assets/projects/house-for-all/hfa-mobile-dashboard-390.webp"
 import hfaLogin from "@/assets/projects/house-for-all/hfa-login-1440.webp"
 import hfaLoginSm from "@/assets/projects/house-for-all/hfa-login-720.webp"
 import hfaUsers from "@/assets/projects/house-for-all/hfa-admin-users-1440.webp"
@@ -105,11 +111,18 @@ export const projects: Project[] = [
         caption: "Admin overview: platform statistics and listings by status",
       },
       {
-        src: hfaNew,
-        srcSmall: hfaNewSm,
+        src: hfaApprovals,
+        srcSmall: hfaApprovalsSm,
         ...desktop,
-        alt: "Add a property form with basic information, price and size, and location fields",
-        caption: "Agent dashboard: validated form for creating a listing",
+        alt: "Admin listings page with a waiting-for-approval queue showing Approve and Reject buttons, above a table of all listings with status tabs",
+        caption: "Admin moderation: approve or reject pending listings",
+      },
+      {
+        src: hfaForm,
+        srcSmall: hfaFormSm,
+        ...desktop,
+        alt: "Add a property form showing validation errors such as Title must be at least 5 characters and Price is required",
+        caption: "Listing form with Zod validation errors",
       },
       {
         src: hfaInquiries,
@@ -126,6 +139,21 @@ export const projects: Project[] = [
         caption: "Admin: manage users and roles",
       },
       {
+        src: hfaCategories,
+        srcSmall: hfaCategoriesSm,
+        ...desktop,
+        alt: "Admin categories page listing Houses, Apartments, Condos, Land and Commercial with active toggles and edit buttons",
+        caption: "Admin: categories can be renamed, described, hidden or shown",
+      },
+      {
+        src: hfaMobile,
+        srcSmall: hfaMobileSm,
+        width: 780,
+        height: 1688,
+        alt: "Agent dashboard on a phone with statistic cards stacked in one column",
+        caption: "Responsive agent dashboard on mobile",
+      },
+      {
         src: hfaLogin,
         srcSmall: hfaLoginSm,
         ...desktop,
@@ -137,6 +165,98 @@ export const projects: Project[] = [
     liveUrl: "https://home-for-all-chi.vercel.app/",
     demoNote: "Demo accounts are listed on the login page, so you can try every role.",
     runLocally: ["npm install", "npm run dev", "npm test"],
+    flagship: true,
+    deepDive: {
+      architecture: [
+        {
+          name: "Pages & components",
+          detail: "React Router pages, shadcn/ui on Base UI. Never read storage.",
+        },
+        {
+          name: "Hooks",
+          detail:
+            "TanStack Query hooks with a central query-key factory; mutations invalidate related queries.",
+        },
+        {
+          name: "Services",
+          detail:
+            "Async functions that validate input with Zod and check permissions before any change.",
+        },
+        {
+          name: "Mock database",
+          detail: "One module over localStorage. Seeds itself, re-seeds if data is corrupted.",
+        },
+      ],
+      architectureNote:
+        "Each layer only talks to the one below it. To use a real backend (for example Supabase or a REST API), only the service functions need to change; hooks, pages and components can stay as they are.",
+      permissions: [
+        { action: "Browse and search active listings", user: true, agent: true, admin: true },
+        { action: "Save favorites, edit own profile", user: true, agent: true, admin: true },
+        { action: "Create a listing", user: false, agent: true, admin: true },
+        {
+          action: "Edit, delete or change status of a listing",
+          user: false,
+          agent: "own",
+          admin: true,
+        },
+        { action: "Approve or reject pending listings", user: false, agent: false, admin: true },
+        { action: "Manage inquiries", user: false, agent: "own", admin: true },
+        { action: "Manage users, roles and categories", user: false, agent: false, admin: true },
+      ],
+      statusFlow: [
+        { from: "Active", to: ["Draft", "Sold", "Rented"] },
+        { from: "Draft", to: ["Active"] },
+        { from: "Rejected", to: ["Pending"] },
+        { from: "Sold / Rented", to: ["Active"] },
+        { from: "Pending", to: [] },
+      ],
+      statusNote:
+        "These are the moves an agent may make on their own listing. New agent listings start as pending, and only an admin can move a pending listing, so agents can never skip moderation. Sold is only offered for sale listings and rented only for rentals.",
+      challenges: [
+        {
+          title: "Permissions that can't be bypassed from the UI",
+          problem: "Hiding buttons is not security: a role sent from the UI could be faked.",
+          solution:
+            "The service layer always loads the acting user's role from the stored profile and checks pure permission functions (for example canManageProperty and getAllowedStatusTransitions) before every change. Route guards then only decide what to show.",
+        },
+        {
+          title: "Shareable search results",
+          problem: "Filters kept in component state are lost on reload and can't be shared.",
+          solution:
+            "Every filter, the sort order and the page number live in the URL. A parser reads them back and ignores anything invalid, such as unknown property types or negative numbers.",
+        },
+        {
+          title: "Photo uploads without a server",
+          problem: "Photos must fit in browser storage, which is limited to about 5 MB.",
+          solution:
+            "Uploads are checked for type and size (max 10 photos, 1.5 MB each), scaled down to 1280 px and re-encoded as JPEG. If storage still fills up, the app shows a clear 'storage is full' message and nothing is half-saved.",
+        },
+        {
+          title: "Safe login redirects",
+          problem: "Redirecting to a ?redirect= value after login can send users to another site.",
+          solution:
+            "Redirects are only allowed to same-site relative paths; anything else falls back to the homepage.",
+        },
+      ],
+      testing: [
+        {
+          area: "Permissions",
+          covers:
+            "Who may create, edit, approve and change the status of listings, inquiries, profiles and users",
+        },
+        {
+          area: "Property service",
+          covers:
+            "Filtering, sorting, pagination, pending vs active on create, cross-agent edits, cascading deletes",
+        },
+        { area: "Schemas", covers: "Zod validation rules for forms" },
+        { area: "Helpers", covers: "URL filter parsing, formatting and other pure helpers" },
+        {
+          area: "Components",
+          covers: "Property card and login page rendering with Testing Library",
+        },
+      ],
+    },
   },
   {
     slug: "furniture-shop",
@@ -234,3 +354,6 @@ export const projects: Project[] = [
 export function getProject(slug: string | undefined): Project | undefined {
   return projects.find((project) => project.slug === slug)
 }
+
+/** The project featured in the hero and shown first. */
+export const flagshipProject: Project = projects.find((project) => project.flagship) ?? projects[0]!

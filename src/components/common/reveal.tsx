@@ -8,6 +8,7 @@ type RevealProps = {
   /** Delay in ms, for staggering items in a list. */
   delay?: number
   as?: ElementType
+  "aria-labelledby"?: string
 }
 
 /**
@@ -15,7 +16,13 @@ type RevealProps = {
  * and is only hidden once JS runs, so nothing is lost without JS, and
  * prefers-reduced-motion turns the motion off in CSS.
  */
-export function Reveal({ children, className, delay = 0, as: Tag = "div" }: RevealProps) {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  as: Tag = "div",
+  "aria-labelledby": labelledBy,
+}: RevealProps) {
   const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -40,6 +47,7 @@ export function Reveal({ children, className, delay = 0, as: Tag = "div" }: Reve
   return (
     <Tag
       ref={ref}
+      aria-labelledby={labelledBy}
       className={cn(className)}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
