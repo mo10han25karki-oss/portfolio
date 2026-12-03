@@ -79,7 +79,7 @@ export function FlagshipCard({ project }: { project: Project }) {
             <ResponsiveImage
               image={cover}
               sizes="(min-width: 1024px) 600px, 100vw"
-              className="aspect-[16/10] w-full rounded-xl border object-cover object-top shadow-md transition-transform duration-500 group-hover:scale-[1.01] motion-reduce:transition-none"
+              className="h-auto w-full rounded-xl border object-cover object-top shadow-md transition-transform duration-500 group-hover:scale-[1.01] motion-reduce:transition-none"
             />
           )}
           <div className="grid grid-cols-3 gap-3">

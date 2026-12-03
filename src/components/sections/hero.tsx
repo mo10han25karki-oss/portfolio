@@ -103,7 +103,7 @@ export function Hero() {
                 image={cover}
                 priority
                 sizes="(min-width: 1024px) 420px, 100vw"
-                className="aspect-[16/10] w-full rounded-lg border object-cover object-top"
+                className="h-auto w-full rounded-lg border object-cover object-top"
               />
             </Link>
           )}

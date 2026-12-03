@@ -52,7 +52,9 @@ export function ScreenshotGallery({ title, screenshots }: ScreenshotGalleryProps
                       "w-full transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none",
                       portrait
                         ? "mx-auto aspect-[16/10] object-contain"
-                        : "aspect-[16/10] object-cover object-top"
+                        : index === 0
+                          ? "h-auto"
+                          : "aspect-[16/10] object-cover object-top"
                     )}
                   />
                   <span className="absolute top-3 right-3 grid size-8 place-items-center rounded-md bg-background/90 opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">

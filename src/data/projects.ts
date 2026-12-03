@@ -1,5 +1,7 @@
 import type { Project } from "@/types"
 
+import hfaHome from "@/assets/projects/house-for-all/hfa-home-1440.webp"
+import hfaHomeSm from "@/assets/projects/house-for-all/hfa-home-720.webp"
 import hfaOverview from "@/assets/projects/house-for-all/hfa-admin-overview-1440.webp"
 import hfaOverviewSm from "@/assets/projects/house-for-all/hfa-admin-overview-720.webp"
 import hfaForm from "@/assets/projects/house-for-all/hfa-form-errors-1440.webp"
@@ -103,6 +105,14 @@ export const projects: Project[] = [
       "64 automated tests across 6 files (Vitest + Testing Library) cover permissions, services, schemas, helpers and UI components.",
     ],
     screenshots: [
+      {
+        src: hfaHome,
+        srcSmall: hfaHomeSm,
+        width: 1440,
+        height: 735,
+        alt: "House For All homepage with a search bar for location, buy or rent and property type, above featured property cards with photos",
+        caption: "Homepage: hero search and featured properties",
+      },
       {
         src: hfaOverview,
         srcSmall: hfaOverviewSm,
