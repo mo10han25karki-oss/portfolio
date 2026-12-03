@@ -49,13 +49,14 @@ export function Contact() {
             </p>
             <h2
               id="contact-heading"
-              className="mx-auto mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+              className="mx-auto mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl"
             >
-              Looking for an intern? Let's talk.
+              Looking for a Web Development Internship?{" "}
+              <span className="text-brand">Let's build something great.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-pretty text-muted-foreground sm:text-lg">
-              I'm open to web development internships. Email is the best way to reach me, and my CV
-              has all my details.
+            <p className="mx-auto mt-5 max-w-2xl text-pretty text-muted-foreground sm:text-lg">
+              I'm currently seeking a Web Development Internship where I can apply my skills, learn
+              from experienced developers, and contribute to real-world projects.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <ExternalButtonLink
