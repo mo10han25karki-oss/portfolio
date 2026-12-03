@@ -14,7 +14,7 @@ const escape = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").rep
 let count = 0
 for (const [, slug, title, summary] of source.matchAll(pattern)) {
   const page = html
-    .replace(/<title>[^<]*<\/title>/, `<title>${escape(title)} · Mohan Karki</title>`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${escape(title)} · Mohan</title>`)
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${escape(summary)}$2`)
     .replace(/(<link rel="canonical" href="[^"]*)(")/, `$1projects/${slug}$2`)
     .replace(/(<meta property="og:url" content="[^"]*)(")/, `$1projects/${slug}$2`)

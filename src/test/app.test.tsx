@@ -7,7 +7,7 @@ import { renderAt } from "./render"
 describe("home page", () => {
   it("renders every required section with a heading", () => {
     renderAt("/")
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Mohan Karki")
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Mohan")
     expect(screen.getByText(/Objective:/)).toBeInTheDocument()
     for (const id of ["about", "skills", "projects", "education", "journey", "contact"]) {
       const section = document.getElementById(id)
@@ -42,7 +42,7 @@ describe("home page", () => {
     const links = screen.getAllByRole("link", { name: /download cv/i })
     expect(links.length).toBeGreaterThanOrEqual(2)
     for (const link of links) {
-      expect(link).toHaveAttribute("href", "/Mohan-Karki-CV.pdf")
+      expect(link).toHaveAttribute("href", "/Mohan-CV.pdf")
       expect(link).toHaveAttribute("download")
     }
   })

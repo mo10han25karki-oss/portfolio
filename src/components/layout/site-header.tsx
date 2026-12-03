@@ -40,9 +40,9 @@ export function SiteHeader() {
         >
           <span
             aria-hidden="true"
-            className="grid size-8 place-items-center rounded-lg bg-primary font-mono text-xs text-primary-foreground transition-transform group-hover:-rotate-6"
+            className="grid size-8 place-items-center rounded-lg bg-primary font-mono text-sm font-semibold text-primary-foreground transition-transform group-hover:-rotate-6"
           >
-            MK
+            M
           </span>
           <span className="sr-only sm:not-sr-only">{profile.name}</span>
         </Link>

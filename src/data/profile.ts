@@ -1,5 +1,5 @@
 export const profile = {
-  name: "Mohan Karki",
+  name: "Mohan",
   shortName: "Mohan",
   role: "Full-Stack Web Developer",
   headline: "ICT undergraduate building full-stack web apps with React and TypeScript.",
@@ -17,8 +17,8 @@ export const profile = {
   availability: "Open to internship opportunities",
   objective:
     "Seeking a web development internship where I can contribute to a real product team and grow as a full-stack developer.",
-  cvUrl: `${import.meta.env.BASE_URL}Mohan-Karki-CV.pdf`,
-  cvFileName: "Mohan-Karki-CV.pdf",
+  cvUrl: `${import.meta.env.BASE_URL}Mohan-CV.pdf`,
+  cvFileName: "Mohan-CV.pdf",
   facts: [
     { label: "Studying", value: "B.Sc. in ICT, Rangsit University" },
     { label: "GPA", value: "3.45" },

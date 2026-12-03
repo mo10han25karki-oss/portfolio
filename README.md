@@ -1,4 +1,4 @@
-# Mohan Karki · Portfolio
+# Mohan · Portfolio
 
 Personal portfolio for internship applications: about me, skills, featured projects with case studies, education, learning journey and contact.
 
