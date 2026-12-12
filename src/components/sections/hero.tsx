@@ -1,15 +1,11 @@
 import { ArrowRight, Download, GraduationCap, Mail, MapPin, Target } from "lucide-react"
-import { Link } from "react-router"
 
 import { ButtonLink, ExternalButtonLink } from "@/components/common/button-link"
 import { GitHubIcon } from "@/components/common/github-icon"
-import { ResponsiveImage } from "@/components/common/responsive-image"
 import { profile } from "@/data/profile"
-import { flagshipProject } from "@/data/projects"
+import { HangingPortrait } from "./hanging-portrait"
 
 export function Hero() {
-  const cover = flagshipProject.screenshots[0]
-
   return (
     <section aria-labelledby="hero-heading" className="relative overflow-hidden">
       <div
@@ -89,50 +85,19 @@ export function Hero() {
         </div>
 
         <aside
-          aria-labelledby="hero-flagship"
-          className="animate-fade-up overflow-hidden rounded-2xl border bg-card shadow-sm [animation-delay:120ms]"
+          aria-label="About Mohan"
+          className="flex animate-fade-up flex-col items-center gap-6 [animation-delay:120ms]"
         >
-          {cover && (
-            <Link
-              to={`/projects/${flagshipProject.slug}`}
-              tabIndex={-1}
-              aria-hidden="true"
-              className="block border-b bg-muted p-3"
-            >
-              <ResponsiveImage
-                image={cover}
-                priority
-                sizes="(min-width: 1024px) 420px, 100vw"
-                className="h-auto w-full rounded-lg border object-cover object-top"
-              />
-            </Link>
-          )}
-          <div className="p-5 sm:p-6">
-            <p className="font-mono text-xs tracking-wider text-brand uppercase">
-              Flagship project
-            </p>
-            <h2 id="hero-flagship" className="mt-1 text-lg font-semibold">
-              {flagshipProject.title}
-            </h2>
-            <p className="mt-1 text-sm text-pretty text-muted-foreground">
-              {flagshipProject.tagline}
-            </p>
-            <Link
-              to={`/projects/${flagshipProject.slug}`}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand underline-offset-4 hover:underline"
-            >
-              Read the case study <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+          <HangingPortrait name={profile.name} caption={`${profile.name} · ${profile.location}`} />
 
-            <dl className="mt-5 grid grid-cols-2 gap-3 border-t pt-5 text-sm">
-              {profile.facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt className="text-xs text-muted-foreground">{fact.label}</dt>
-                  <dd className="font-medium">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <dl className="grid w-full max-w-md grid-cols-2 gap-4 rounded-2xl border bg-card p-5 text-sm shadow-sm sm:p-6">
+            {profile.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="text-xs text-muted-foreground">{fact.label}</dt>
+                <dd className="font-medium">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </aside>
       </div>
     </section>
