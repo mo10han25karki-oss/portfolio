@@ -19,14 +19,22 @@ import hfaUsersSm from "@/assets/projects/house-for-all/hfa-admin-users-720.webp
 import hfaInquiries from "@/assets/projects/house-for-all/hfa-agent-inquiries-1440.webp"
 import hfaInquiriesSm from "@/assets/projects/house-for-all/hfa-agent-inquiries-720.webp"
 
-import furLight from "@/assets/projects/furniture-shop/fur-home-light-1440.webp"
-import furLightSm from "@/assets/projects/furniture-shop/fur-home-light-720.webp"
-import furDark from "@/assets/projects/furniture-shop/fur-home-1440.webp"
-import furDarkSm from "@/assets/projects/furniture-shop/fur-home-720.webp"
-import furBlog from "@/assets/projects/furniture-shop/fur-blog-1440.webp"
-import furBlogSm from "@/assets/projects/furniture-shop/fur-blog-720.webp"
-import furMobile from "@/assets/projects/furniture-shop/fur-mobile-menu-780.webp"
-import furMobileSm from "@/assets/projects/furniture-shop/fur-mobile-menu-390.webp"
+import furHome from "@/assets/projects/furniture-shop/fur-home-1440.webp"
+import furHomeSm from "@/assets/projects/furniture-shop/fur-home-720.webp"
+import furProducts from "@/assets/projects/furniture-shop/fur-products-1440.webp"
+import furProductsSm from "@/assets/projects/furniture-shop/fur-products-720.webp"
+import furDetail from "@/assets/projects/furniture-shop/fur-product-detail-1440.webp"
+import furDetailSm from "@/assets/projects/furniture-shop/fur-product-detail-720.webp"
+import furFilter from "@/assets/projects/furniture-shop/fur-filter-validation-1440.webp"
+import furFilterSm from "@/assets/projects/furniture-shop/fur-filter-validation-720.webp"
+import furBlog from "@/assets/projects/furniture-shop/fur-blog-detail-1440.webp"
+import furBlogSm from "@/assets/projects/furniture-shop/fur-blog-detail-720.webp"
+import furLogin from "@/assets/projects/furniture-shop/fur-login-1440.webp"
+import furLoginSm from "@/assets/projects/furniture-shop/fur-login-720.webp"
+import furDark from "@/assets/projects/furniture-shop/fur-product-dark-1440.webp"
+import furDarkSm from "@/assets/projects/furniture-shop/fur-product-dark-720.webp"
+import furMobile from "@/assets/projects/furniture-shop/fur-mobile-product-780.webp"
+import furMobileSm from "@/assets/projects/furniture-shop/fur-mobile-product-390.webp"
 
 const desktop = { width: 1440, height: 900 }
 
@@ -274,10 +282,10 @@ export const projects: Project[] = [
     tagline: "Modern furniture e-commerce frontend",
     category: "Frontend web app · React + TypeScript",
     summary:
-      "A responsive furniture store frontend with nested routing, a product carousel, blog cards and a dark/light theme, built with shadcn/ui on Base UI.",
+      "A responsive furniture store frontend with a product catalog, product detail pages with a validated add-to-cart form, blog posts, sign-in pages and a dark/light theme, built with shadcn/ui on Base UI.",
     overview: [
-      "Furniture Shop is a modular React + TypeScript frontend for a furniture store. It was my project for learning how to structure a React app: a shared root layout, nested routes, reusable UI components and typed data.",
-      "Products and blog posts come from typed data files, and the interface is built from shadcn/ui components on top of Base UI.",
+      "Furniture Shop is a modular React + TypeScript frontend for a furniture store. It started as my project for learning how to structure a React app, and has grown into a fuller shop: a product catalog with a filter form, product detail pages with an add-to-cart form, blog posts, and sign-in and sign-up pages.",
+      "Products, blog posts and the signed-in user come from typed data files; there is no backend yet, so forms validate input and confirm actions in the UI. The interface is built from shadcn/ui components on top of Base UI, with forms handled by React Hook Form and Zod.",
     ],
     stack: [
       "React 19",
@@ -286,73 +294,112 @@ export const projects: Project[] = [
       "Tailwind CSS v4",
       "shadcn/ui (Base UI)",
       "React Router",
+      "React Hook Form",
+      "Zod",
       "Embla Carousel",
+      "Sonner",
+      "DOMPurify",
       "Lucide",
-      "ESLint",
-      "Prettier",
     ],
     highlights: [
-      "Nested routing for home, blog and error pages with React Router",
-      "Desktop navigation, mobile slide-out menu and dark/light theme toggle",
-      "Auto-playing product carousel and reusable blog cards from typed data",
+      "Product catalog and detail pages with nested React Router routes",
+      "Add-to-cart quantity form and product filter, validated with React Hook Form and Zod",
+      "Blog posts with sanitized rich text, sign-in pages and a dark/light theme",
     ],
     features: [
       {
-        title: "Layout and navigation",
+        title: "Shopping",
         items: [
-          "Root layout with a fixed header and footer shared by every page",
-          "Desktop navigation menu with a products dropdown",
-          "Mobile slide-out menu (sheet) with an accordion for product categories",
-          "Error page for unknown routes",
+          "Product catalog with product cards showing price, discounted price and a sold-out state",
+          "Filter form for materials and furniture types, with checkboxes validated by Zod",
+          "Product detail page with an auto-playing image carousel, stock count, star rating, favourite button and a description accordion",
+          "Add-to-cart form with a quantity stepper (whole numbers from 0 to 99) and a toast confirmation",
+          'Horizontally scrolling "More products" row and pagination controls',
         ],
       },
       {
         title: "Content",
         items: [
-          "Hero section with call-to-action buttons",
-          "Auto-playing product carousel built with Embla, with previous and next controls",
-          "Recent blog posts on the home page and a full blog list page, rendered from typed data with a reusable card component",
+          "Hero section, auto-playing product carousel and featured products on the home page",
+          "Blog list and blog detail pages; post HTML is sanitized with DOMPurify before it is rendered",
+          "Sidebar linking to the other blog posts",
         ],
       },
       {
-        title: "Theming",
-        items: ["Dark and light theme toggle, saved in localStorage"],
+        title: "Layout and account",
+        items: [
+          "Shared root layout with a fixed header and footer",
+          "Desktop navigation menu with a products dropdown, and a mobile slide-out menu",
+          "Sign-in and sign-up pages with their own full-screen layout",
+          "Avatar dropdown menu in the header for the signed-in user",
+          "Dark and light theme toggle, saved in localStorage",
+        ],
       },
     ],
     engineering: [
-      "Routes are defined in one place with createBrowserRouter: a root layout with nested children, and a blog layout with its own nested routes.",
+      "Routes are defined in one place with createBrowserRouter: a root layout with nested product and blog routes (list and :id detail pages), and separate top-level routes for login and register.",
+      "Forms use React Hook Form with Zod schemas. The quantity input blocks decimal and negative keys, and the schema enforces whole numbers between 0 and 99.",
+      "Blog post bodies are HTML strings, so they are passed through DOMPurify before rendering to prevent script injection.",
+      "Prices are formatted with Intl.NumberFormat, and products, posts and the user are typed in a shared types file.",
       "Navigation items live in a typed site config, so the desktop and mobile menus render from the same data.",
-      "A small ThemeProvider context stores the theme choice and applies the dark or light class to the document.",
     ],
     screenshots: [
       {
-        src: furLight,
-        srcSmall: furLightSm,
+        src: furHome,
+        srcSmall: furHomeSm,
         ...desktop,
-        alt: "Furniture Shop home page in light mode with a hero, a green sofa and a product carousel",
-        caption: "Home page, light theme",
+        alt: "Furniture Shop home page with a hero, a green sofa and an auto-playing product carousel",
+        caption: "Home page with hero and product carousel",
       },
       {
-        src: furDark,
-        srcSmall: furDarkSm,
+        src: furProducts,
+        srcSmall: furProductsSm,
         ...desktop,
-        alt: "Furniture Shop home page in dark mode",
-        caption: "Home page, dark theme",
+        alt: "All Products page with a filter sidebar for materials and furniture types next to a grid of product cards with Add to Cart buttons",
+        caption: "Product catalog with filter sidebar",
+      },
+      {
+        src: furDetail,
+        srcSmall: furDetailSm,
+        ...desktop,
+        alt: "Nordic Chair product page with image, price, stock, star rating, quantity stepper, Buy Now and Add to Cart buttons, and a toast saying the product was added to the cart",
+        caption: "Product detail with add-to-cart toast",
+      },
+      {
+        src: furFilter,
+        srcSmall: furFilterSm,
+        ...desktop,
+        alt: "Product filter showing red validation messages asking to select at least one category and one type",
+        caption: "Filter form validation with Zod",
       },
       {
         src: furBlog,
         srcSmall: furBlogSm,
         ...desktop,
-        alt: "Blog list page with a grid of post cards showing photos, titles and authors",
-        caption: "Blog list rendered from typed data",
+        alt: "Blog post page with title, author, date, a large photo and a sidebar of other posts",
+        caption: "Blog post with other posts sidebar",
+      },
+      {
+        src: furLogin,
+        srcSmall: furLoginSm,
+        ...desktop,
+        alt: "Sign In page with phone number and password fields beside a photo of a living room",
+        caption: "Sign-in page",
+      },
+      {
+        src: furDark,
+        srcSmall: furDarkSm,
+        ...desktop,
+        alt: "Product detail page for the Kruzo Aero Chair in dark mode",
+        caption: "Product detail, dark theme",
       },
       {
         src: furMobile,
         srcSmall: furMobileSm,
         width: 780,
         height: 1688,
-        alt: "Furniture Shop on a phone with the slide-out navigation menu open",
-        caption: "Mobile slide-out menu",
+        alt: "Furniture Shop product page on a phone with the image, price, rating and quantity stepper stacked in one column",
+        caption: "Product page on mobile",
       },
     ],
     repoUrl: "https://github.com/mo10han25karki-oss/furniture",
